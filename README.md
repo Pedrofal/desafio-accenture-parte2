@@ -176,48 +176,6 @@ python -m behave features/scenarios/forms.feature -f pretty
 
 ---
 
-## 10) Solução de problemas comuns
-
-### 1) `ModuleNotFoundError: webdriver_manager`
-Você instalou as dependências fora da `venv`. Ative a `venv` e rode:
-```bash
-pip install -r requirements.txt
-```
-
-### 2) Clique interceptado por anúncios (`ElementClickInterceptedException`)
-O **DemoQA** exibe banners/iframes de ads. O projeto já remove overlays via `BasePage.remove_ads()`. Se ainda ocorrer:
-- maximize a janela do navegador,
-- evite extensões de bloqueio que mudem o DOM,
-- rode novamente (há tentativas com fallback/JS click).
-
-### 3) `TimeoutException` ao procurar "left menu"
-O site mudou: **não há left menu** nas seções principais. Os Page Objects foram atualizados para clicar nos **cards por `<h5>`** e possuem **fallback por URL**.
-
-### 4) `react-select` em State/City (Forms)
-Algumas vezes o input está invisível/sem foco. Os helpers clicam **na opção da lista** e têm fallback para digitar no **activeElement**. Caso mude a opção/UF, ajuste o texto passado nos métodos.
-
-### 5) Modal de sucesso (Forms) sem título visível
-O método de submit espera sinais do Bootstrap (`body.modal-open`, `.modal-content`) e lê o **título** ou o **conteúdo** do modal. Em ambientes lentos pode demorar alguns segundos — o código já possui *waits* e *fallbacks*.
-
-### 6) Drag-and-drop não determinístico (Sortable)
-O DnD pode soltar no lugar errado dependendo do *timing*. Implementamos:
-- Mira no topo do alvo,
-- Tenta `drag_and_drop`,
-- **Fallback por JavaScript** movendo o nó no DOM, garantindo o assert de ordem.
-
-### 7) Chrome/Driver desatualizado
-O `webdriver-manager` baixa e gerencia automaticamente. Se algo quebrar após atualização do Chrome, apague o cache do driver:
-```bash
-# macOS/Linux:
-rm -rf ~/.wdm
-
-# Windows (PowerShell):
-Remove-Item -Recurse -Force $env:USERPROFILE\.wdm
-```
-E rode os testes novamente.
-
----
-
 ## 11) Execução headless (opcional)
 
 Se o projeto tiver uma flag de **headless** no setup do driver (ex.: via variável `HEADLESS=1` em `environment.py`), você pode rodar:
