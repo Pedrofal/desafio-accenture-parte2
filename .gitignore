@@ -1,0 +1,29 @@
+cat > .gitignore << 'EOF'
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Virtualenv
+.venv/
+env/
+venv/
+
+# macOS
+.DS_Store
+
+# Selenium / relatórios / artefatos locais
+artifacts/
+reports/
+allure-results/
+screenshots/
+
+# Behave
+.behave/
+
+# IDE
+.vscode/
+.idea/
+EOF
