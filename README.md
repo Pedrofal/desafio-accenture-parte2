@@ -176,7 +176,7 @@ python -m behave features/scenarios/forms.feature -f pretty
 
 ---
 
-## 11) Execução headless (opcional)
+## 10) Execução headless (opcional)
 
 Se o projeto tiver uma flag de **headless** no setup do driver (ex.: via variável `HEADLESS=1` em `environment.py`), você pode rodar:
 
@@ -190,18 +190,13 @@ python -m behave -f pretty
 
 ---
 
-## 12) Suporte / Contribuição
+## 11) Suporte / Contribuição
 
 - Abra issues/PRs com descrições claras.
 - Ao contribuir, mantenha o padrão de **Page Objects**, locators robustos e *waits* explícitos.
 
 ---
 
-## 13) Licença
-
-Defina a licença do seu projeto aqui (ex.: MIT).
-
----
 
 ### Atalhos úteis
 
