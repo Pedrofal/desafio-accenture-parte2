@@ -166,9 +166,3 @@ python -m behave features/scenarios/forms.feature -f pretty
   Drag-and-drop para mudar a ordem dos itens (usa tentativa com DnD e fallback por JS para estabilidade).
 
 ---
-
-python -m behave -t @forms -f pretty
-
-# limpar caches Python
-find . -name "__pycache__" -type d -exec rm -rf {} +
-```
