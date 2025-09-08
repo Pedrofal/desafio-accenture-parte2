@@ -26,11 +26,9 @@ Os testes cobrem cenários de **Forms**, **Alerts/Windows**, **Web Tables**, **P
 
 ```bash
 # via HTTPS
-git clone https://github.com/<sua-conta>/<seu-repo>.git
-cd <seu-repo>
+git clone https://github.com/Pedrofal/desafio-accenture-parte2.git
 ```
 
-> Se você recebeu um .zip, apenas **extraia** e entre na pasta do projeto no terminal.
 
 ---
 
@@ -169,45 +167,6 @@ python -m behave features/scenarios/forms.feature -f pretty
 
 ---
 
-## 9) Dicas de execução (VS Code)
-
-- Abra o projeto no VS Code e selecione o **Python Interpreter** da pasta `.venv` (`Ctrl/Cmd + Shift + P` → *Python: Select Interpreter* → escolha o que aponta para `.venv`).
-- Terminal integrado do VS Code já abrirá na pasta do projeto; ative a `venv` conforme o seu sistema.
-
----
-
-## 10) Execução headless (opcional)
-
-Se o projeto tiver uma flag de **headless** no setup do driver (ex.: via variável `HEADLESS=1` em `environment.py`), você pode rodar:
-
-```bash
-export HEADLESS=1        # macOS/Linux
-setx HEADLESS 1          # Windows (novo terminal)
-python -m behave -f pretty
-```
-
-> Caso seu `environment.py` não implemente isso, ignore esta seção ou ajuste o setup do WebDriver conforme desejar.
-
----
-
-## 11) Suporte / Contribuição
-
-- Abra issues/PRs com descrições claras.
-- Ao contribuir, mantenha o padrão de **Page Objects**, locators robustos e *waits* explícitos.
-
----
-
-
-### Atalhos úteis
-
-```bash
-# criar/ativar venv + instalar deps (macOS/Linux)
-python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-
-# rodar todas as features
-python -m behave -f pretty
-
-# rodar só Forms
 python -m behave -t @forms -f pretty
 
 # limpar caches Python
